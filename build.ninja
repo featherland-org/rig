@@ -1,0 +1,30 @@
+include rules.ninja
+
+builddir = build
+cc = clang
+includes = -Iast/include
+
+# ——— Build graph —————————————————————————————————————————————————————————————
+build $builddir/ast-builder.o:    cc ast/builder.c
+build $builddir/ast-evaluator.o: cc ast/evaluator.c
+build $builddir/ast-renderer.o:  cc ast/renderer.c
+build $builddir/main.o:          cc main.c
+
+build rig: link $
+  $builddir/ast-builder.o $
+  $builddir/ast-evaluator.o $
+  $builddir/ast-renderer.o $
+  $builddir/main.o
+
+default rig
+
+
+# ——— Miscellaneous ———————————————————————————————————————————————————————————
+build $builddir/.gitignore: gitignore
+  files = '*'
+build build.ninja: phony || $builddir/.gitignore
+
+
+# ——— Developer ———————————————————————————————————————————————————————————————
+build $builddir/compile_commands.json: compdb | build.ninja rules.ninja
+build dev: phony $builddir/compile_commands.json
