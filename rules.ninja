@@ -1,4 +1,5 @@
-RESET   = [0m
+RESET       = [0m
+DIM         = [2m
 BOLDGREEN   = [1;92m
 BOLDYELLOW  = [1;93m
 BOLDMAGENTA = [1;95m
@@ -8,7 +9,7 @@ rule cc
   command         = $cc $includes $cppflags $cflags -MMD -MF $out.d -c $in -o $out
   deps            = gcc
   depfile         = $out.d
-  description     = ${BOLDGREEN}   Compiling ${RESET}$in
+  description     = ${BOLDGREEN}   Compiling ${RESET}$in ${DIM}$version${RESET}
 
 rule link
   command         = $cc $ldflags @$out.rsp -o $out
@@ -24,3 +25,7 @@ rule gitignore
   command         = { printf '# File generated automatically\n'; printf '%s\n' $files; } > $out
   generator       = 1
   description     = ${BOLDYELLOW}  Generating ${RESET}$out
+
+rule targz
+  command         = tar -czf $out $in
+  description     = ${BOLDGREEN}  Compressing ${RESET}$out

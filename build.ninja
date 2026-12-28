@@ -1,11 +1,12 @@
 include rules.ninja
 
 builddir = build
+version = 0.1.0
 cc = clang
 includes = -Iast/include
 
 # ——— Build graph —————————————————————————————————————————————————————————————
-build $builddir/ast-builder.o:    cc ast/builder.c
+build $builddir/ast-builder.o:   cc ast/builder.c
 build $builddir/ast-evaluator.o: cc ast/evaluator.c
 build $builddir/ast-renderer.o:  cc ast/renderer.c
 build $builddir/main.o:          cc main.c
@@ -19,12 +20,13 @@ build rig: link $
 default rig
 
 
+# ——— Developer ———————————————————————————————————————————————————————————————
+build $builddir/compile_commands.json: compdb | build.ninja rules.ninja
+build dev: phony $builddir/compile_commands.json
+build rig-$version.tgz: targz ast lexer build.ninja rules.ninja main.c CONTRIBUTING.md README.md
+build dist: phony rig-$version.tgz
+
 # ——— Miscellaneous ———————————————————————————————————————————————————————————
 build $builddir/.gitignore: gitignore
   files = '*'
 build build.ninja: phony || $builddir/.gitignore
-
-
-# ——— Developer ———————————————————————————————————————————————————————————————
-build $builddir/compile_commands.json: compdb | build.ninja rules.ninja
-build dev: phony $builddir/compile_commands.json
