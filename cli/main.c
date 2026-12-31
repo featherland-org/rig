@@ -6,7 +6,7 @@ extern int ast_main(int argc, char *argv[]);
 extern int install_main(int argc, char *argv[]);
 
 int main(int argc, char *argv[]) {
-	if (!strncmp(argv[0], "./", 2)) argv[0] += 2;
+	if (strrchr(argv[0], '/')) argv[0] = strrchr(argv[0], '/') + 1;
 	if (!strcmp(argv[0], "rig") && argc < 2) {
 		printf("rig v%s multi-call binary.\nTODO: Display actual usage\n", RIG_VERSION);
 		return 0;
