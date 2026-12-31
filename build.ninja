@@ -1,20 +1,32 @@
 include rules.ninja
 
 builddir = build
-version = 0.1.0
+version = 1.0.0
 cc = clang
-includes = -Iast/include
+cflags = -O2
+includes = -Iinclude
+ldflags = -s
 
 # ——— Build graph —————————————————————————————————————————————————————————————
-build $builddir/ast-builder.o:   cc ast/builder.c
-build $builddir/ast-evaluator.o: cc ast/evaluator.c
-build $builddir/ast-renderer.o:  cc ast/renderer.c
-build $builddir/main.o:          cc main.c
+# AST
+build $builddir/ast-builder.o:   cc frontend/ast/builder.c
+build $builddir/ast-evaluator.o: cc frontend/ast/evaluator.c
+build $builddir/ast-renderer.o:  cc frontend/ast/renderer.c
+
+# CLI
+build $builddir/main.o:          cc cli/main.c
+build $builddir/config.o:        cc cli/config.c
+build $builddir/install-cmd.o:   cc cli/install.c
+build $builddir/ast-cmd.o:       cc cli/ast.c
+  cppflags = $cppflags -Dmain=ast_main
 
 build rig: link $
   $builddir/ast-builder.o $
   $builddir/ast-evaluator.o $
   $builddir/ast-renderer.o $
+  $builddir/config.o $
+  $builddir/install-cmd.o $
+  $builddir/ast-cmd.o $
   $builddir/main.o
 
 default rig

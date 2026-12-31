@@ -2,8 +2,10 @@
 #include <stdio.h>
 
 static void vm_puts(AstNode *);
+extern int main(int argc, char *argv[]);
 
 int main(int argc, char *argv[]) {
+	(void) argc; (void) argv;
 	AstNode constant_Hi = ast_string("Hi!");
 	AstNode needs_string = ast_param(VALUETYPE_STR);
 	AstNode puts = ast_function("puts", &needs_string, vm_puts, NULL);
