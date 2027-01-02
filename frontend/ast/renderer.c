@@ -58,7 +58,7 @@ static inline void ast_value_render(AstValue val, unsigned nest) {
 }
 
 static void ast_render(AstNode node, unsigned nest) {
-	for (unsigned i = 0; i < nest; i++) printf("   ");
+	for (unsigned i = 0; i < nest; i++) printf("|  ");
 
 	printf("`--");
 	switch (node.tag) {
