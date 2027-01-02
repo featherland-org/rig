@@ -55,6 +55,8 @@ AstNode ast_functioncall(const char *name, AstNode *args);
 
 // Rendering utilities (renderer.c)
 void ast_render_to_console(AstNode);
+// Experimental assembly stuff (backend / x86_64 / assembly.c)
+void ast_print_assembler_experimental(AstNode);
 
 // "Interpret" the AST (evaluator.c)
 void ast_evaluate(AstNode);

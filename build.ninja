@@ -6,11 +6,15 @@ cc = clang
 cflags = -O2
 includes = -Iinclude
 ldflags = -s
+target = x86_64
 
 # ——— Build graph —————————————————————————————————————————————————————————————
 # AST
 build $builddir/ast-builder.o:   cc frontend/ast/builder.c
 build $builddir/ast-renderer.o:  cc frontend/ast/renderer.c
+
+# Backend
+build $builddir/x86_64-asm.o:   cc backend/x86_64/assembly.c
 
 # CLI
 build $builddir/main.o:          cc cli/main.c
@@ -26,6 +30,7 @@ build rig: link $
   $builddir/config.o $
   $builddir/install-cmd.o $
   $builddir/ast-cmd.o $
+  $builddir/${target}-asm.o $
   $builddir/main.o
 
 default rig
