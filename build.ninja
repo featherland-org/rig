@@ -10,7 +10,6 @@ ldflags = -s
 # ——— Build graph —————————————————————————————————————————————————————————————
 # AST
 build $builddir/ast-builder.o:   cc frontend/ast/builder.c
-build $builddir/ast-evaluator.o: cc frontend/ast/evaluator.c
 build $builddir/ast-renderer.o:  cc frontend/ast/renderer.c
 
 # CLI

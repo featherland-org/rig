@@ -34,7 +34,6 @@ typedef struct {
 	const char *symbol;
 	AstNode *params;
 	AstNode *body;
-	void (*native)(AstNode *args);
 } AstFunction;
 
 struct AstNode {
@@ -51,7 +50,7 @@ struct AstNode {
 // Utils for node building (builder.c)
 AstNode ast_string(const char *);
 AstNode ast_param(ValueType type);
-AstNode ast_function(const char *name, AstNode *params, void (*native)(AstNode *args), AstNode *body);
+AstNode ast_function(const char *name, AstNode *params, AstNode *body);
 AstNode ast_functioncall(const char *name, AstNode *args);
 
 // Rendering utilities (renderer.c)

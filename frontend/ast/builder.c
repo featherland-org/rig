@@ -9,14 +9,12 @@ AstNode ast_param(ValueType type) {
 }
 
 AstNode ast_function(const char *name, AstNode *params,
-				void (*native)(AstNode *args),
 				AstNode *body) {
 	return (AstNode) {
 		.tag = AST_FUNCTION,
 		.func = {
 			.symbol = name,
 			.params = params,
-			.native = native,
 			.body   = body
 		}
 	};

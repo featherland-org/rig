@@ -41,7 +41,6 @@ static inline void ast_functiondecl_render(AstFunction func, unsigned nest) {
 		exit(1);
 	}
 	printf("FunctionDecl(%s)", func.symbol);
-	if (func.native) printf(" <native code>");
 	if (func.params) printf(", %d parameters", ast_count_nodes(func.params));
 	printf("\n");
 
